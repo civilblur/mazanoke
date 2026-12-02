@@ -85,7 +85,7 @@ function defaultConversionMapping(mimeType) {
 function isHeicExt(file) {
   // Checks if file name ending with `.heic` or `.heif`.
   const fileName = file.name.toLowerCase();
-  return fileName.endsWith('.heic') || fileName.endsWith('.heif');
+  return fileName.endsWith('.heic') || fileName.endsWith('.heif') || fileName.endsWith('.hif');
 }
 
 function isFileExt(file, extension = "") {
@@ -160,7 +160,7 @@ function renameBrowserDefaultFileName(fileName) {
    * e.g., `image.png`. This method is potentially browser and language-dependent, if naming conventions vary.
    * `HEIF Image.heic` concerns iOS devices, e.g. when drag-and-dropping a subject cut-out.
    */ 
-  const defaultNames = [/^image\.\w+$/i, /^heif image\.heic$/i];
+const defaultNames = [/^image\.\w+$/i, /^heif image\.(heic|hif)$/i];
 
   if (defaultNames.some(regex => regex.test(fileName))) {
     return { renamedFileName: appendFileNameId(fileName), isBrowserDefaultFileName: true };
